@@ -1,0 +1,1894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LET'S EXPLORE REPORT TEXT! - SMK Perintis Adiluhur</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Poppins & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind Config for Custom Colors & Fonts -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Poppins', 'sans-serif'],
+            body: ['Nunito', 'sans-serif'],
+          },
+          colors: {
+            brandBlue: '#2563EB',
+            brandBlueDark: '#1E40AF',
+            brandPurple: '#7C3AED',
+            brandPurpleDark: '#5B21B6',
+            brandYellow: '#FACC15',
+            brandYellowDark: '#EAB308',
+          },
+          animation: {
+            'float': 'float 4s ease-in-out infinite',
+            'pop': 'pop 0.35s ease-out',
+            'fadeIn': 'fadeIn 0.35s ease-out',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            pop: {
+              '0%': { transform: 'scale(0.92)', opacity: '0' },
+              '100%': { transform: 'scale(1)', opacity: '1' },
+            },
+            fadeIn: {
+              '0%': { opacity: '0', transform: 'translateY(8px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #F8FAFC;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Poppins', sans-serif;
+    }
+    .page-view {
+      display: none;
+      animation: fadeIn 0.35s ease-out;
+    }
+    .page-view.active {
+      display: block;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+    .btn-bounce {
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-bounce:active {
+      transform: scale(0.96);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #93C5FD;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #2563EB;
+    }
+    /* Print styling for LKPD & Praktikum */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: white !important;
+      }
+      .print-area {
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- TOAST NOTIFICATION (Replaces alert) -->
+  <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- GLOBAL TOP NAVIGATION BAR (Hidden on Cover Page) -->
+  <header id="global-navbar" class="hidden no-print sticky top-0 z-40 bg-gradient-to-r from-brandBlueDark via-brandBlue to-brandPurple text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Brand / Title -->
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <button onclick="navigateTo('dashboard')" class="flex items-center gap-2 hover:opacity-90 transition focus:outline-none">
+          <div class="w-9 h-9 rounded-xl bg-brandYellow text-brandBlueDark flex items-center justify-center font-display font-extrabold text-lg shadow">
+            R
+          </div>
+          <div class="hidden sm:block text-left leading-tight">
+            <div class="font-display font-bold text-sm tracking-wide truncate">LET'S EXPLORE REPORT TEXT!</div>
+            <div class="text-[11px] text-blue-100">SMK Perintis Adiluhur • XI Fase F</div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Current Page Badge -->
+      <div id="nav-page-badge" class="hidden md:flex items-center px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-semibold tracking-wide">
+        DASHBOARD UTAMA
+      </div>
+
+      <!-- Navigation Action Buttons -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button onclick="navigateBack()" title="Back" class="btn-bounce p-2 sm:px-3 sm:py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white flex items-center gap-1 text-xs font-semibold">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          <span class="hidden lg:inline">Back</span>
+        </button>
+        <button onclick="navigateTo('dashboard')" title="Home / Dashboard" class="btn-bounce p-2 sm:px-3 sm:py-1.5 rounded-xl bg-brandYellow hover:bg-yellow-300 text-brandBlueDark flex items-center gap-1 text-xs font-bold shadow">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          <span class="hidden lg:inline">Home</span>
+        </button>
+        <button onclick="navigateNext()" title="Next" class="btn-bounce p-2 sm:px-3 sm:py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white flex items-center gap-1 text-xs font-semibold">
+          <span class="hidden lg:inline">Next</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+        <button id="mute-toggle-btn" onclick="toggleMute()" title="Mute / Unmute Audio" class="btn-bounce p-2 rounded-xl bg-white/15 hover:bg-white/25 text-white flex items-center justify-center">
+          <svg id="icon-sound-on" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/></svg>
+          <svg id="icon-sound-off" class="w-4 h-4 hidden text-yellow-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M23 9l-6 6M17 9l6 6"/></svg>
+        </button>
+        <button onclick="exitToCover()" title="Exit to Cover" class="btn-bounce p-2 sm:px-3 sm:py-1.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white flex items-center gap-1 text-xs font-bold shadow">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+          <span class="hidden lg:inline">Exit</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT WRAPPER -->
+  <main class="flex-1 w-full">
+
+    <!-- =================================================================== -->
+    <!-- 1. HALAMAN PEMBUKA (OPENING COVER PAGE)                              -->
+    <!-- =================================================================== -->
+    <section id="page-cover" class="page-view active min-h-screen bg-gradient-to-br from-brandBlueDark via-brandBlue to-brandPurple text-white relative overflow-hidden">
+      <!-- Decorative background blobs -->
+      <div class="absolute -top-24 -left-24 w-80 h-80 bg-brandPurple/40 rounded-full blur-3xl"></div>
+      <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-brandYellow/25 rounded-full blur-3xl"></div>
+      <div class="absolute top-1/3 right-1/4 w-48 h-48 bg-blue-400/20 rounded-full blur-2xl"></div>
+
+      <div class="relative z-10 max-w-6xl mx-auto px-5 py-10 sm:py-16 min-h-screen flex flex-col justify-center">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <!-- Left Column: Title & Identity -->
+          <div class="lg:col-span-7 text-center lg:text-left space-y-5">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 border border-white/25 text-brandYellow font-semibold text-xs sm:text-sm tracking-wide">
+              <span>🎓</span> Kurikulum Merdeka • Media Pembelajaran Interaktif
+            </div>
+
+            <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-tight tracking-tight drop-shadow-sm">
+              LET'S EXPLORE <br />
+              <span class="text-brandYellow">REPORT TEXT!</span>
+            </h1>
+
+            <p class="text-lg sm:text-xl text-blue-100 font-semibold">
+              Interactive English Learning Media
+            </p>
+
+            <!-- Identity Pills -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl mx-auto lg:mx-0 pt-2">
+              <div class="flex items-center gap-3 bg-white/10 border border-white/20 rounded-2xl px-4 py-3 text-left">
+                <div class="w-10 h-10 rounded-xl bg-brandYellow/20 text-brandYellow flex items-center justify-center text-xl">📘</div>
+                <div>
+                  <div class="text-[11px] uppercase tracking-wider text-blue-200">Mata Pelajaran</div>
+                  <div class="font-bold text-sm">Bahasa Inggris (Report Text)</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 bg-white/10 border border-white/20 rounded-2xl px-4 py-3 text-left">
+                <div class="w-10 h-10 rounded-xl bg-purple-400/20 text-yellow-200 flex items-center justify-center text-xl">🏫</div>
+                <div>
+                  <div class="text-[11px] uppercase tracking-wider text-blue-200">Kelas / Fase</div>
+                  <div class="font-bold text-sm">SMK Kelas XI • Fase F</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 bg-white/10 border border-white/20 rounded-2xl px-4 py-3 text-left">
+                <div class="w-10 h-10 rounded-xl bg-blue-300/20 text-white flex items-center justify-center text-xl">🏛️</div>
+                <div>
+                  <div class="text-[11px] uppercase tracking-wider text-blue-200">Sekolah</div>
+                  <div class="font-bold text-sm">SMK Perintis Adiluhur</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 bg-white/10 border border-white/20 rounded-2xl px-4 py-3 text-left">
+                <div class="w-10 h-10 rounded-xl bg-emerald-300/20 text-white flex items-center justify-center text-xl">👩‍🏫</div>
+                <div>
+                  <div class="text-[11px] uppercase tracking-wider text-blue-200">Pengembang</div>
+                  <div class="font-bold text-sm">Endang Sulistiani, S.Pd.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
+              <button onclick="startLearning()" class="btn-bounce w-full sm:w-auto px-8 py-4 rounded-2xl bg-brandYellow hover:bg-yellow-300 text-brandBlueDark font-display font-extrabold text-lg shadow-xl shadow-yellow-500/25 flex items-center justify-center gap-3">
+                <span>START LEARNING</span>
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+              </button>
+              <button onclick="playOpeningVoice()" class="btn-bounce w-full sm:w-auto px-6 py-4 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-semibold flex items-center justify-center gap-2">
+                <svg class="w-5 h-5 text-brandYellow" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <span>Play Welcome Audio</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column: Digital Classroom SVG Illustration -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="animate-float relative w-full max-w-md bg-white/10 border border-white/25 rounded-3xl p-6 shadow-2xl backdrop-blur-sm">
+              <svg viewBox="0 0 420 340" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Background Board -->
+                <rect x="30" y="30" width="360" height="220" rx="20" fill="#FFFFFF" fill-opacity="0.95"/>
+                <rect x="46" y="46" width="328" height="188" rx="14" fill="#EFF6FF"/>
+                <!-- Header Bar inside screen -->
+                <rect x="64" y="64" width="120" height="14" rx="7" fill="#2563EB"/>
+                <circle cx="330" cy="71" r="6" fill="#FACC15"/>
+                <circle cx="348" cy="71" r="6" fill="#7C3AED"/>
+                <!-- Chart & Text lines representing Report Text -->
+                <rect x="64" y="96" width="150" height="10" rx="5" fill="#93C5FD"/>
+                <rect x="64" y="114" width="130" height="8" rx="4" fill="#CBD5E1"/>
+                <rect x="64" y="128" width="142" height="8" rx="4" fill="#CBD5E1"/>
+                <rect x="64" y="152" width="100" height="10" rx="5" fill="#7C3AED"/>
+                <rect x="64" y="170" width="148" height="8" rx="4" fill="#CBD5E1"/>
+                <rect x="64" y="184" width="118" height="8" rx="4" fill="#CBD5E1"/>
+                <!-- Right illustration card on board -->
+                <rect x="234" y="94" width="122" height="114" rx="14" fill="#7C3AED"/>
+                <circle cx="295" cy="134" r="24" fill="#FACC15"/>
+                <path d="M286 134L293 141L306 127" stroke="#1E40AF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="256" y="170" width="78" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.9"/>
+                <rect x="268" y="184" width="54" height="6" rx="3" fill="#DDD6FE"/>
+                <!-- Floating Badges -->
+                <rect x="10" y="190" width="90" height="44" rx="12" fill="#FACC15"/>
+                <text x="55" y="218" text-anchor="middle" fill="#1E40AF" font-family="Poppins" font-weight="800" font-size="14">A+ QUIZ</text>
+                <rect x="315" y="12" width="95" height="40" rx="12" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+                <text x="362" y="37" text-anchor="middle" fill="#FFFFFF" font-family="Poppins" font-weight="700" font-size="12">🔊 AUDIO</text>
+                <!-- Laptop Base / Desk -->
+                <rect x="85" y="266" width="250" height="18" rx="9" fill="#FACC15"/>
+                <rect x="145" y="250" width="130" height="16" fill="#E2E8F0"/>
+                <!-- Small books -->
+                <rect x="44" y="294" width="84" height="16" rx="5" fill="#7C3AED"/>
+                <rect x="52" y="280" width="68" height="14" rx="5" fill="#60A5FA"/>
+                <rect x="292" y="292" width="78" height="18" rx="5" fill="#10B981"/>
+              </svg>
+              <div class="text-center mt-2 text-xs text-blue-100 font-semibold">
+                Digital Classroom • Audio Assisted • Interactive Games
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 2. DASHBOARD MENU UTAMA                                             -->
+    <!-- =================================================================== -->
+    <section id="page-dashboard" class="page-view max-w-7xl mx-auto px-4 sm:px-6 py-8">
+      <!-- Welcome Banner -->
+      <div class="bg-gradient-to-r from-brandBlue to-brandPurple rounded-3xl p-6 sm:p-8 text-white shadow-xl mb-8 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="space-y-2 text-center md:text-left">
+          <span class="inline-block px-3 py-1 rounded-full bg-brandYellow text-brandBlueDark text-xs font-extrabold uppercase tracking-wider">Dashboard Menu Utama</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl">Hello, Smart Students of SMK Perintis Adiluhur! 👋</h2>
+          <p class="text-blue-100 max-w-2xl text-sm sm:text-base">
+            Pilih menu pembelajaran di bawah ini untuk memahami <strong>Report Text</strong> secara interaktif, mendengarkan audio pengucapan, bermain game edukatif, hingga mengerjakan LKPD dan Evaluasi.
+          </p>
+        </div>
+        <button onclick="speakText('Welcome to the main dashboard! Please choose a menu: Materi, Simulasi, Praktikum, Game, LKPD, Evaluasi, or Pengembang.', 'en-US')" class="btn-bounce shrink-0 px-5 py-3 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-semibold text-sm flex items-center gap-2">
+          <span>🔊</span> Audio Guide
+        </button>
+      </div>
+
+      <!-- 7 Menu Cards Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+        <!-- 1. MATERI -->
+        <button onclick="navigateTo('materi')" class="btn-bounce group text-left bg-white rounded-3xl p-6 shadow-md hover:shadow-xl border-2 border-transparent hover:border-brandBlue transition-all flex flex-col justify-between h-full">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-blue-100 text-brandBlue flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform">📚</div>
+            <h3 class="font-display font-bold text-xl text-slate-900 group-hover:text-brandBlue">1. MATERI</h3>
+            <p class="text-sm text-slate-600 mt-1.5">Definition, Social Function, Generic Structure, Language Features, 5 Example Texts & Vocabulary with audio.</p>
+          </div>
+          <div class="mt-5 inline-flex items-center text-xs font-bold text-brandBlue uppercase tracking-wide">
+            Buka Materi <span class="ml-1 group-hover:translate-x-1 transition-transform">→</span>
+          </div>
+        </button>
+
+        <!-- 2. SIMULASI -->
+        <button onclick="navigateTo('simulasi')" class="btn-bounce group text-left bg-white rounded-3xl p-6 shadow-md hover:shadow-xl border-2 border-transparent hover:border-brandPurple transition-all flex flex-col justify-between h-full">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-purple-100 text-brandPurple flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform">🔬</div>
+            <h3 class="font-display font-bold text-xl text-slate-900 group-hover:text-brandPurple">2. SIMULASI</h3>
+            <p class="text-sm text-slate-600 mt-1.5">3 interactive labs: Identify Structure, Language Features, & Listening Simulation with instant feedback.</p>
+          </div>
+          <div class="mt-5 inline-flex items-center text-xs font-bold text-brandPurple uppercase tracking-wide">
+            Mulai Simulasi <span class="ml-1 group-hover:translate-x-1 transition-transform">→</span>
+          </div>
+        </button>
+
+        <!-- 3. PRAKTIKUM -->
+        <button onclick="navigateTo('praktikum')" class="btn-bounce group text-left bg-white rounded-3xl p-6 shadow-md hover:shadow-xl border-2 border-transparent hover:border-amber-400 transition-all flex flex-col justify-between h-full">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-yellow-100 text-amber-600 flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform">✍️</div>
+            <h3 class="font-display font-bold text-xl text-slate-900 group-hover:text-amber-600">3. PRAKTIKUM</h3>
+            <p class="text-sm text-slate-600 mt-1.5">Arrange jumbled paragraphs, complete fill-in-the-blank texts, and write your own Report Text.</p>
+          </div>
+          <div class="mt-5 inline-flex items-center text-xs font-bold text-amber-600 uppercase tracking-wide">
+            Kerjakan Praktikum <span class="ml-1 group-hover:translate-x-1 transition-transform">→</span>
+          </div>
+        </button>
+
+        <!-- 4. GAME -->
+        <button onclick="navigateTo('game')" class="btn-bounce group text-left bg-white rounded-3xl p-6 shadow-md hover:shadow-xl border-2 border-transparent hover:border-emerald-500 transition-all flex flex-col justify-between h-full">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform">🎮</div>
+            <h3 class="font-display font-bold text-xl text-slate-900 group-hover:text-emerald-600">4. GAME</h3>
+            <p class="text-sm text-slate-600 mt-1.5">3 fun educational games: Match the Words, Quick Quiz (10 Qs), and Arrange the Text with sound FX!</p>
+          </div>
+          <div class="mt-5 inline-flex items-center text-xs font-bold text-emerald-600 uppercase tracking-wide">
+            Main Sekarang <span class="ml-1 group-hover:translate-x-1 transition-transform">→</span>
+          </div>
+        </button>
+
+        <!-- 5. LKPD -->
+        <button onclick="navigateTo('lkpd')" class="btn-bounce group text-left bg-white rounded-3xl p-6 shadow-md hover:shadow-xl border-2 border-transparent hover:border-sky-500 transition-all flex flex-col justify-between h-full">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform">📝</div>
+            <h3 class="font-display font-bold text-xl text-slate-900 group-hover:text-sky-600">5. LKPD</h3>
+            <p class="text-sm text-slate-600 mt-1.5">Lembar Kerja Peserta Didik lengkap dengan identitas siswa, 6 tugas terstruktur, simpan & cetak.</p>
+          </div>
+          <div class="mt-5 inline-flex items-center text-xs font-bold text-sky-600 uppercase tracking-wide">
+            Buka LKPD <span class="ml-1 group-hover:translate-x-1 transition-transform">→</span>
+          </div>
+        </button>
+
+        <!-- 6. EVALUASI -->
+        <button onclick="navigateTo('evaluasi')" class="btn-bounce group text-left bg-white rounded-3xl p-6 shadow-md hover:shadow-xl border-2 border-transparent hover:border-rose-500 transition-all flex flex-col justify-between h-full">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform">🏆</div>
+            <h3 class="font-display font-bold text-xl text-slate-900 group-hover:text-rose-600">6. EVALUASI</h3>
+            <p class="text-sm text-slate-600 mt-1.5">25 questions: 15 Multiple Choice (A-E), 5 True/False, and 5 Essay with rubric & auto scoring.</p>
+          </div>
+          <div class="mt-5 inline-flex items-center text-xs font-bold text-rose-600 uppercase tracking-wide">
+            Mulai Evaluasi <span class="ml-1 group-hover:translate-x-1 transition-transform">→</span>
+          </div>
+        </button>
+
+        <!-- 7. PENGEMBANG -->
+        <button onclick="navigateTo('pengembang')" class="btn-bounce group text-left bg-white rounded-3xl p-6 shadow-md hover:shadow-xl border-2 border-transparent hover:border-indigo-500 transition-all flex flex-col justify-between h-full sm:col-span-2 lg:col-span-3 xl:col-span-2">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+            <div class="w-16 h-16 shrink-0 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-4xl group-hover:scale-110 transition-transform">👩‍🏫</div>
+            <div>
+              <h3 class="font-display font-bold text-xl text-slate-900 group-hover:text-indigo-600">7. PENGEMBANG</h3>
+              <p class="text-sm text-slate-600 mt-1">Profil Pengembang: <strong>Endang Sulistiani, S.Pd.</strong> — Guru Bahasa Inggris, SMK Perintis Adiluhur.</p>
+            </div>
+          </div>
+          <div class="mt-4 inline-flex items-center text-xs font-bold text-indigo-600 uppercase tracking-wide">
+            Lihat Profil <span class="ml-1 group-hover:translate-x-1 transition-transform">→</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. MENU MATERI                                                      -->
+    <!-- =================================================================== -->
+    <section id="page-materi" class="page-view max-w-6xl mx-auto px-4 sm:px-6 py-8">
+      <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-extrabold text-brandBlue uppercase tracking-wider">Menu 1 • Learning Materials</span>
+          <h2 class="font-display font-bold text-3xl text-slate-900">📚 Materi Report Text</h2>
+        </div>
+        <!-- Sub-tabs Navigation -->
+        <div class="flex flex-wrap gap-2">
+          <button onclick="switchMateriTab('def')" data-tab="def" class="materi-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-brandBlue text-white shadow">Definition & Function</button>
+          <button onclick="switchMateriTab('struct')" data-tab="struct" class="materi-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border hover:bg-blue-50">Generic Structure</button>
+          <button onclick="switchMateriTab('lang')" data-tab="lang" class="materi-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border hover:bg-blue-50">Language Features</button>
+          <button onclick="switchMateriTab('examples')" data-tab="examples" class="materi-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border hover:bg-blue-50">5 Example Texts</button>
+          <button onclick="switchMateriTab('vocab')" data-tab="vocab" class="materi-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border hover:bg-blue-50">Vocabulary</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: Definition & Social Function -->
+      <div id="materi-tab-def" class="materi-panel space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Definition Card -->
+          <div class="bg-white rounded-3xl p-6 shadow-md border-t-4 border-brandBlue">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-display font-bold text-xl text-brandBlue">1. Definition of Report Text</h3>
+              <button onclick="speakText('Report text is a type of text that presents factual information about something in general, based on observation, research, or scientific facts.', 'en-US')" class="px-3 py-1.5 rounded-xl bg-blue-100 hover:bg-blue-200 text-brandBlueDark text-xs font-bold flex items-center gap-1">
+                🔊 Listen (EN)
+              </button>
+            </div>
+            <p class="text-slate-700 leading-relaxed mb-3">
+              <strong>Report Text</strong> is a type of text that presents factual information about something in general (such as animals, plants, technology, natural phenomena, or social phenomena) based on observation, research, or scientific facts.
+            </p>
+            <div class="bg-blue-50 rounded-2xl p-4 text-sm text-slate-700 border border-blue-100">
+              <div class="flex items-center justify-between mb-1">
+                <strong class="text-brandBlueDark">🇮🇩 Penjelasan Bahasa Indonesia:</strong>
+                <button onclick="speakText('Teks Report adalah jenis teks yang menyajikan informasi faktual mengenai sesuatu secara umum berdasarkan hasil pengamatan atau penelitian.', 'id-ID')" class="text-xs font-bold text-brandBlue hover:underline">🔊 Dengarkan</button>
+              </div>
+              Teks Report adalah jenis teks yang menjelaskan sesuatu secara <strong>umum</strong> (general) berdasarkan fakta, penelitian, atau pengamatan objektif. Berbeda dengan <em>Descriptive Text</em> yang hanya menjelaskan satu objek spesifik.
+            </div>
+          </div>
+
+          <!-- Social Function Card -->
+          <div class="bg-white rounded-3xl p-6 shadow-md border-t-4 border-brandPurple">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-display font-bold text-xl text-brandPurple">2. Social Function</h3>
+              <button onclick="speakText('The social function of report text is to describe the way things are, with reference to a range of natural, man-made, and social phenomena in our environment.', 'en-US')" class="px-3 py-1.5 rounded-xl bg-purple-100 hover:bg-purple-200 text-brandPurpleDark text-xs font-bold flex items-center gap-1">
+                🔊 Listen (EN)
+              </button>
+            </div>
+            <p class="text-slate-700 leading-relaxed mb-3">
+              To describe the way things are, with reference to a range of natural, man-made, and social phenomena in our environment—in order to give objective information to the readers.
+            </p>
+            <div class="bg-purple-50 rounded-2xl p-4 text-sm text-slate-700 border border-purple-100">
+              <div class="flex items-center justify-between mb-1">
+                <strong class="text-brandPurpleDark">🇮🇩 Tujuan Sosial:</strong>
+                <button onclick="speakText('Tujuan sosial Report Text adalah untuk menyampaikan informasi faktual dan objektif kepada pembaca tentang suatu hal secara umum.', 'id-ID')" class="text-xs font-bold text-brandPurple hover:underline">🔊 Dengarkan</button>
+              </div>
+              Menyampaikan informasi faktual dan objektif mengenai suatu objek, fenomena alam, buatan manusia, atau teknologi secara umum kepada pembaca.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: Generic Structure -->
+      <div id="materi-tab-struct" class="materi-panel hidden space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-white rounded-3xl p-6 shadow-md border-l-8 border-brandBlue">
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-3 py-1 rounded-full bg-blue-100 text-brandBlueDark text-xs font-extrabold">PART 1</span>
+              <button onclick="speakText('General Classification states the classification of the general aspect of things such as animals, public places, plants, or technology which will be discussed in general.', 'en-US')" class="px-3 py-1 rounded-xl bg-blue-50 text-brandBlue text-xs font-bold">🔊 Listen</button>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-slate-900 mt-2">General Classification</h3>
+            <p class="text-slate-700 mt-2">Introduces the topic and classifies the subject in general terms (what it is, its category, or scientific class).</p>
+            <p class="text-sm text-slate-500 mt-2 italic">🇮🇩 Memperkenalkan topik yang akan dibahas secara umum, seperti klasifikasi atau definisi umum objek.</p>
+            <div class="mt-4 bg-blue-50 p-4 rounded-2xl text-sm border border-blue-100">
+              <strong>Example:</strong> "The Komodo dragon (<em>Varanus komodoensis</em>) is the largest living species of lizard in the world."
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl p-6 shadow-md border-l-8 border-brandYellow">
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-3 py-1 rounded-full bg-yellow-100 text-amber-800 text-xs font-extrabold">PART 2</span>
+              <button onclick="speakText('Description tells what the phenomenon under discussion is like in terms of parts, qualities, habits, behaviors, or uses.', 'en-US')" class="px-3 py-1 rounded-xl bg-yellow-50 text-amber-700 text-xs font-bold">🔊 Listen</button>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-slate-900 mt-2">Description</h3>
+            <p class="text-slate-700 mt-2">Provides detailed factual information about the subject: its parts, physical qualities, habitat, habits, behaviors, or functions.</p>
+            <p class="text-sm text-slate-500 mt-2 italic">🇮🇩 Memberikan informasi rinci mengenai bagian-bagian, ciri fisik, habitat, kebiasaan, perilaku, atau kegunaan objek.</p>
+            <div class="mt-4 bg-yellow-50 p-4 rounded-2xl text-sm border border-yellow-200">
+              <strong>Example:</strong> "It can grow up to 3 meters in length and weigh around 70 kilograms. It lives on several Indonesian islands..."
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: Language Features -->
+      <div id="materi-tab-lang" class="materi-panel hidden">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="bg-white rounded-3xl p-5 shadow-md border-t-4 border-brandBlue">
+            <h4 class="font-display font-bold text-lg text-brandBlue">1. Simple Present Tense</h4>
+            <p class="text-sm text-slate-600 mt-1">Used to state general truths and timeless facts.</p>
+            <p class="text-xs text-slate-500 italic mt-1">🇮🇩 Menyatakan fakta umum yang selalu benar.</p>
+            <div class="mt-3 p-3 bg-slate-50 rounded-xl text-sm font-medium">"Smartphones <strong>connect</strong> people globally."</div>
+          </div>
+          <div class="bg-white rounded-3xl p-5 shadow-md border-t-4 border-brandPurple">
+            <h4 class="font-display font-bold text-lg text-brandPurple">2. General Nouns</h4>
+            <p class="text-sm text-slate-600 mt-1">Refers to a whole group or class, not a specific individual.</p>
+            <p class="text-xs text-slate-500 italic mt-1">🇮🇩 Kata benda umum (bukan nama spesifik milik seseorang).</p>
+            <div class="mt-3 p-3 bg-slate-50 rounded-xl text-sm font-medium"><em>lizards, computers, trains, plants</em></div>
+          </div>
+          <div class="bg-white rounded-3xl p-5 shadow-md border-t-4 border-amber-400">
+            <h4 class="font-display font-bold text-lg text-amber-600">3. Relating Verbs</h4>
+            <p class="text-sm text-slate-600 mt-1">Links the subject to its description or classification (is, are, has, have).</p>
+            <p class="text-xs text-slate-500 italic mt-1">🇮🇩 Kata kerja penghubung (to be & kepemilikan).</p>
+            <div class="mt-3 p-3 bg-slate-50 rounded-xl text-sm font-medium">"Cloud computing <strong>is</strong> the delivery of computing services."</div>
+          </div>
+          <div class="bg-white rounded-3xl p-5 shadow-md border-t-4 border-emerald-500">
+            <h4 class="font-display font-bold text-lg text-emerald-600">4. Action Verbs</h4>
+            <p class="text-sm text-slate-600 mt-1">Describes behaviors, movements, or processes.</p>
+            <p class="text-xs text-slate-500 italic mt-1">🇮🇩 Kata kerja tindakan untuk menjelaskan perilaku/proses.</p>
+            <div class="mt-3 p-3 bg-slate-50 rounded-xl text-sm font-medium"><em>run, grow, process, hunt, travel</em></div>
+          </div>
+          <div class="bg-white rounded-3xl p-5 shadow-md border-t-4 border-rose-500 md:col-span-2">
+            <h4 class="font-display font-bold text-lg text-rose-600">5. Technical Terms</h4>
+            <p class="text-sm text-slate-600 mt-1">Scientific or specialized vocabulary related to the topic being reported.</p>
+            <p class="text-xs text-slate-500 italic mt-1">🇮🇩 Istilah teknis/ilmiah yang sesuai dengan topik.</p>
+            <div class="mt-3 p-3 bg-slate-50 rounded-xl text-sm font-medium"><em>ecosystem, photosynthesis, algorithm, magnetic levitation, bandwidth</em></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: 5 Example Texts -->
+      <div id="materi-tab-examples" class="materi-panel hidden space-y-5">
+        <div class="flex flex-wrap gap-2" id="example-theme-buttons"></div>
+        <div id="example-text-display" class="bg-white rounded-3xl p-6 shadow-md border border-slate-100"></div>
+      </div>
+
+      <!-- TAB 5: Vocabulary -->
+      <div id="materi-tab-vocab" class="materi-panel hidden">
+        <div class="bg-white rounded-3xl p-6 shadow-md">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-display font-bold text-xl text-slate-900">Essential Report Text Vocabulary</h3>
+            <span class="text-xs font-semibold text-slate-500">Click 🔊 to hear pronunciation</span>
+          </div>
+          <div id="vocab-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. MENU SIMULASI                                                    -->
+    <!-- =================================================================== -->
+    <section id="page-simulasi" class="page-view max-w-5xl mx-auto px-4 sm:px-6 py-8">
+      <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-extrabold text-brandPurple uppercase tracking-wider">Menu 2 • Interactive Lab</span>
+          <h2 class="font-display font-bold text-3xl text-slate-900">🔬 Simulasi Interaktif</h2>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="switchSimTab(1)" data-sim="1" class="sim-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-brandPurple text-white shadow">1. Generic Structure</button>
+          <button onclick="switchSimTab(2)" data-sim="2" class="sim-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border hover:bg-purple-50">2. Language Features</button>
+          <button onclick="switchSimTab(3)" data-sim="3" class="sim-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border hover:bg-purple-50">3. Listening Simulation</button>
+        </div>
+      </div>
+
+      <!-- Simulasi 1: Identify Generic Structure -->
+      <div id="sim-panel-1" class="sim-panel bg-white rounded-3xl p-6 shadow-md space-y-5">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h3 class="font-display font-bold text-xl text-brandPurple">Simulasi 1: Identify the Generic Structure</h3>
+          <button onclick="speakText('Read each paragraph below and classify whether it is General Classification or Description.', 'en-US')" class="px-3 py-1.5 rounded-xl bg-purple-100 text-brandPurple text-xs font-bold">🔊 Instruction</button>
+        </div>
+        <p class="text-sm text-slate-600">Pilih label yang tepat untuk setiap paragraf dari teks Report <strong>"Solar Panels"</strong> di bawah ini.</p>
+        <div id="sim1-container" class="space-y-4"></div>
+        <div class="flex gap-3 pt-2">
+          <button onclick="checkSim1()" class="btn-bounce px-6 py-2.5 rounded-xl bg-brandPurple hover:bg-brandPurpleDark text-white font-bold text-sm shadow">Periksa Jawaban</button>
+          <button onclick="resetSim1()" class="btn-bounce px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">Ulangi</button>
+        </div>
+      </div>
+
+      <!-- Simulasi 2: Identify Language Features -->
+      <div id="sim-panel-2" class="sim-panel hidden bg-white rounded-3xl p-6 shadow-md space-y-5">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h3 class="font-display font-bold text-xl text-brandPurple">Simulasi 2: Identify Language Features</h3>
+          <button onclick="speakText('Choose the correct language feature for each highlighted word in the sentence.', 'en-US')" class="px-3 py-1.5 rounded-xl bg-purple-100 text-brandPurple text-xs font-bold">🔊 Instruction</button>
+        </div>
+        <div id="sim2-container" class="space-y-4"></div>
+      </div>
+
+      <!-- Simulasi 3: Listening Simulation -->
+      <div id="sim-panel-3" class="sim-panel hidden bg-white rounded-3xl p-6 shadow-md space-y-5">
+        <h3 class="font-display font-bold text-xl text-brandPurple">Simulasi 3: Listening Simulation</h3>
+        <div class="bg-gradient-to-r from-blue-50 to-purple-50 border border-purple-200 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div>
+            <div class="font-bold text-slate-800">🎧 Audio Passage: "Electric Vehicles (EVs)"</div>
+            <p class="text-xs text-slate-600">Dengarkan teks berikut dengan saksama, lalu jawab pertanyaan di bawah.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="playListeningAudio()" class="btn-bounce px-4 py-2 rounded-xl bg-brandBlue text-white font-bold text-xs shadow">▶ Play</button>
+            <button onclick="pauseAudio()" class="btn-bounce px-4 py-2 rounded-xl bg-brandYellow text-brandBlueDark font-bold text-xs shadow">⏸ Pause</button>
+            <button onclick="replayListeningAudio()" class="btn-bounce px-4 py-2 rounded-xl bg-slate-200 text-slate-800 font-bold text-xs">↻ Replay</button>
+          </div>
+        </div>
+        <div id="sim3-questions" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. MENU PRAKTIKUM                                                   -->
+    <!-- =================================================================== -->
+    <section id="page-praktikum" class="page-view max-w-5xl mx-auto px-4 sm:px-6 py-8">
+      <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-extrabold text-amber-600 uppercase tracking-wider">Menu 3 • Hands-on Practice</span>
+          <h2 class="font-display font-bold text-3xl text-slate-900">✍️ Praktikum Report Text</h2>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="switchPrakTab(1)" data-prak="1" class="prak-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 text-white shadow">1. Arrange Paragraph</button>
+          <button onclick="switchPrakTab(2)" data-prak="2" class="prak-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border hover:bg-yellow-50">2. Complete the Text</button>
+          <button onclick="switchPrakTab(3)" data-prak="3" class="prak-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border hover:bg-yellow-50">3. Create Your Own</button>
+        </div>
+      </div>
+
+      <!-- Praktikum 1: Arrange the Paragraph -->
+      <div id="prak-panel-1" class="prak-panel bg-white rounded-3xl p-6 shadow-md space-y-4">
+        <h3 class="font-display font-bold text-xl text-amber-600">Praktikum 1: Arrange the Paragraph</h3>
+        <p class="text-sm text-slate-600">Gunakan tombol ▲ dan ▼ untuk menyusun paragraf acak di bawah ini menjadi <strong>Report Text</strong> yang padu (<em>Judul → General Classification → Description</em>).</p>
+        <div id="prak1-list" class="space-y-3"></div>
+        <div id="prak1-feedback" class="hidden p-4 rounded-2xl text-sm font-semibold"></div>
+        <div class="flex gap-3 pt-2">
+          <button onclick="checkPrak1()" class="btn-bounce px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow">Periksa Jawaban</button>
+          <button onclick="resetPrak1()" class="btn-bounce px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">Acak Ulang</button>
+        </div>
+      </div>
+
+      <!-- Praktikum 2: Complete the Text -->
+      <div id="prak-panel-2" class="prak-panel hidden bg-white rounded-3xl p-6 shadow-md space-y-5">
+        <h3 class="font-display font-bold text-xl text-amber-600">Praktikum 2: Complete the Text</h3>
+        <p class="text-sm text-slate-600">Lengkapi teks rumpang tentang <strong>Wi-Fi Technology</strong> menggunakan pilihan kata yang paling tepat.</p>
+        <div class="bg-amber-50/60 border border-amber-200 rounded-2xl p-6 leading-loose text-slate-800 text-base">
+          Wi-Fi
+          <select id="blank-1" class="mx-1 px-2 py-1 rounded-lg border-2 border-amber-300 bg-white font-bold text-brandBlueDark">
+            <option value="">---</option>
+            <option value="is">is</option>
+            <option value="are">are</option>
+            <option value="were">were</option>
+          </select>
+          a wireless networking technology that allows devices such as computers and smartphones to
+          <select id="blank-2" class="mx-1 px-2 py-1 rounded-lg border-2 border-amber-300 bg-white font-bold text-brandBlueDark">
+            <option value="">---</option>
+            <option value="connect">connect</option>
+            <option value="fly">fly</option>
+            <option value="sleep">sleep</option>
+          </select>
+          to the Internet. It uses radio
+          <select id="blank-3" class="mx-1 px-2 py-1 rounded-lg border-2 border-amber-300 bg-white font-bold text-brandBlueDark">
+            <option value="">---</option>
+            <option value="waves">waves</option>
+            <option value="plants">plants</option>
+            <option value="roads">roads</option>
+          </select>
+          to transmit data between a router and a device. Today, Wi-Fi networks are
+          <select id="blank-4" class="mx-1 px-2 py-1 rounded-lg border-2 border-amber-300 bg-white font-bold text-brandBlueDark">
+            <option value="">---</option>
+            <option value="widely">widely</option>
+            <option value="slowly">slowly</option>
+            <option value="never">never</option>
+          </select>
+          available in schools, offices, homes, and public
+          <select id="blank-5" class="mx-1 px-2 py-1 rounded-lg border-2 border-amber-300 bg-white font-bold text-brandBlueDark">
+            <option value="">---</option>
+            <option value="places">places</option>
+            <option value="animals">animals</option>
+            <option value="oceans">oceans</option>
+          </select>.
+        </div>
+        <div id="prak2-feedback" class="hidden p-4 rounded-2xl text-sm font-semibold"></div>
+        <div class="flex gap-3">
+          <button onclick="checkPrak2()" class="btn-bounce px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow">Periksa Jawaban</button>
+          <button onclick="resetPrak2()" class="btn-bounce px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">Reset</button>
+        </div>
+      </div>
+
+      <!-- Praktikum 3: Create Your Own Report Text -->
+      <div id="prak-panel-3" class="prak-panel hidden bg-white rounded-3xl p-6 shadow-md space-y-5">
+        <h3 class="font-display font-bold text-xl text-amber-600">Praktikum 3: Create Your Own Report Text</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Choose Theme</label>
+            <select id="own-theme" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none">
+              <option>Animals</option>
+              <option>Plants</option>
+              <option>Technology</option>
+              <option>Transportation</option>
+              <option>Computer & Internet</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Title</label>
+            <input id="own-title" type="text" placeholder="e.g., 3D Printers" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-500 mb-1">General Classification</label>
+          <textarea id="own-gc" rows="3" placeholder="Write the general classification paragraph..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Description</label>
+          <textarea id="own-desc" rows="4" placeholder="Write factual description (features, parts, uses, habitat)..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none"></textarea>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <button onclick="saveOwnReport()" class="btn-bounce px-6 py-2.5 rounded-xl bg-brandBlue hover:bg-brandBlueDark text-white font-bold text-sm shadow">💾 Simpan Hasil</button>
+          <button onclick="window.print()" class="btn-bounce px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">🖨️ Print</button>
+        </div>
+        <div id="own-preview" class="hidden mt-4 p-5 rounded-2xl bg-blue-50 border border-blue-200 print-area"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 6. MENU GAME (3 EDUCATIONAL GAMES)                                  -->
+    <!-- =================================================================== -->
+    <section id="page-game" class="page-view max-w-5xl mx-auto px-4 sm:px-6 py-8">
+      <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-extrabold text-emerald-600 uppercase tracking-wider">Menu 4 • Fun Learning</span>
+          <h2 class="font-display font-bold text-3xl text-slate-900">🎮 Educational Games</h2>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="switchGameTab(1)" data-game="1" class="game-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow">1. Match the Words</button>
+          <button onclick="switchGameTab(2)" data-game="2" class="game-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border hover:bg-emerald-50">2. Quick Quiz (10 Qs)</button>
+          <button onclick="switchGameTab(3)" data-game="3" class="game-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border hover:bg-emerald-50">3. Arrange the Text</button>
+        </div>
+      </div>
+
+      <!-- GAME 1: Match the Words -->
+      <div id="game-panel-1" class="game-panel bg-white rounded-3xl p-6 shadow-md space-y-5">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <h3 class="font-display font-bold text-xl text-emerald-600">GAME 1: Match the Words</h3>
+            <p class="text-xs text-slate-500">Klik satu kata Bahasa Inggris lalu klik artinya dalam Bahasa Indonesia!</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-sm">Score: <span id="g1-score">0</span></span>
+            <button onclick="initGame1()" class="btn-bounce px-4 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold">↻ Ulangi</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div id="g1-en" class="space-y-2.5"></div>
+          <div id="g1-id" class="space-y-2.5"></div>
+        </div>
+        <div id="g1-done" class="hidden text-center p-5 rounded-2xl bg-emerald-50 border border-emerald-200 font-bold text-emerald-800"></div>
+      </div>
+
+      <!-- GAME 2: Quick Quiz -->
+      <div id="game-panel-2" class="game-panel hidden bg-white rounded-3xl p-6 shadow-md space-y-5">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h3 class="font-display font-bold text-xl text-emerald-600">GAME 2: Quick Quiz (10 Questions)</h3>
+          <span class="px-4 py-1.5 rounded-full bg-brandYellow text-brandBlueDark font-extrabold text-sm">Score: <span id="g2-score">0</span> / 100</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="g2-progress" class="h-full bg-emerald-500 transition-all duration-300" style="width: 10%"></div>
+        </div>
+        <div id="g2-area"></div>
+      </div>
+
+      <!-- GAME 3: Arrange the Text -->
+      <div id="game-panel-3" class="game-panel hidden bg-white rounded-3xl p-6 shadow-md space-y-5">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h3 class="font-display font-bold text-xl text-emerald-600">GAME 3: Arrange the Text</h3>
+          <span class="px-4 py-1.5 rounded-full bg-purple-100 text-brandPurpleDark font-extrabold text-sm">Score: <span id="g3-score">0</span></span>
+        </div>
+        <p class="text-sm text-slate-600">Susun kalimat acak tentang <strong>Dolphins</strong> menjadi paragraf yang benar menggunakan tombol ▲ / ▼.</p>
+        <div id="g3-list" class="space-y-2.5"></div>
+        <div id="g3-feedback" class="hidden p-4 rounded-2xl text-sm font-bold"></div>
+        <div class="flex gap-3">
+          <button onclick="checkGame3()" class="btn-bounce px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow">Cek Urutan</button>
+          <button onclick="initGame3()" class="btn-bounce px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">↻ Ulangi</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 7. MENU LKPD (LEMBAR KERJA PESERTA DIDIK)                           -->
+    <!-- =================================================================== -->
+    <section id="page-lkpd" class="page-view max-w-5xl mx-auto px-4 sm:px-6 py-8">
+      <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
+        <div>
+          <span class="text-xs font-extrabold text-sky-600 uppercase tracking-wider">Menu 5 • Student Worksheet</span>
+          <h2 class="font-display font-bold text-3xl text-slate-900">📝 LKPD (Lembar Kerja Peserta Didik)</h2>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="saveLKPD()" class="btn-bounce px-5 py-2.5 rounded-xl bg-brandBlue hover:bg-brandBlueDark text-white font-bold text-sm shadow">💾 Simpan LKPD</button>
+          <button onclick="window.print()" class="btn-bounce px-5 py-2.5 rounded-xl bg-brandYellow hover:bg-yellow-300 text-brandBlueDark font-bold text-sm shadow">🖨️ Cetak LKPD</button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md space-y-6 print-area">
+        <div class="border-b pb-4 text-center">
+          <h3 class="font-display font-bold text-2xl text-brandBlueDark">LEMBAR KERJA PESERTA DIDIK (LKPD)</h3>
+          <p class="text-sm text-slate-600">Bahasa Inggris • Kelas XI Fase F • Materi: Report Text • SMK Perintis Adiluhur</p>
+        </div>
+
+        <!-- Identity Form -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 bg-sky-50 p-4 rounded-2xl border border-sky-100">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Nama Siswa</label>
+            <input id="lkpd-nama" type="text" placeholder="Nama lengkap..." class="w-full px-3 py-2 rounded-xl border border-sky-200 bg-white text-sm outline-none focus:ring-2 focus:ring-sky-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Kelas</label>
+            <input id="lkpd-kelas" type="text" placeholder="XI..." class="w-full px-3 py-2 rounded-xl border border-sky-200 bg-white text-sm outline-none focus:ring-2 focus:ring-sky-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Jurusan</label>
+            <input id="lkpd-jurusan" type="text" placeholder="TKJ / AKL / OTKP..." class="w-full px-3 py-2 rounded-xl border border-sky-200 bg-white text-sm outline-none focus:ring-2 focus:ring-sky-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Tanggal</label>
+            <input id="lkpd-tanggal" type="date" class="w-full px-3 py-2 rounded-xl border border-sky-200 bg-white text-sm outline-none focus:ring-2 focus:ring-sky-400" />
+          </div>
+        </div>
+
+        <!-- 6 Structured Tasks -->
+        <div class="space-y-5">
+          <div>
+            <label class="block font-bold text-slate-800 mb-1">1. Jelaskan pengertian Report Text dengan bahasamu sendiri!</label>
+            <textarea id="lkpd-t1" rows="2" class="w-full p-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brandBlue outline-none" placeholder="Tulis jawabanmu di sini..."></textarea>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-800 mb-1">2. Sebutkan tujuan sosial (Social Function) dari Report Text!</label>
+            <textarea id="lkpd-t2" rows="2" class="w-full p-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brandBlue outline-none" placeholder="Tulis jawabanmu di sini..."></textarea>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-800 mb-1">3. Jelaskan dua bagian Generic Structure dari Report Text!</label>
+            <textarea id="lkpd-t3" rows="2" class="w-full p-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brandBlue outline-none" placeholder="1) General Classification: ...  2) Description: ..."></textarea>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-800 mb-1">4. Sebutkan minimal 4 Language Features dalam Report Text beserta contoh katanya!</label>
+            <textarea id="lkpd-t4" rows="2" class="w-full p-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brandBlue outline-none" placeholder="Contoh: Simple present tense, general nouns..."></textarea>
+          </div>
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
+            <p class="text-sm text-slate-700 italic">
+              <strong>Reading Passage:</strong> "A laptop is a portable personal computer designed for mobile use. It integrates the display, keyboard, touchpad, battery, and processor into a single compact unit. Modern laptops are widely used for education, business, and entertainment."
+            </p>
+            <label class="block font-bold text-slate-800 text-sm">5. Berdasarkan teks di atas, apa fungsi utama laptop modern dan bagian apa saja yang terintegrasi di dalamnya?</label>
+            <textarea id="lkpd-t5" rows="2" class="w-full p-3 rounded-xl border border-slate-300 bg-white text-sm focus:ring-2 focus:ring-brandBlue outline-none" placeholder="Tulis jawabanmu di sini..."></textarea>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-800 mb-1">6. Buatlah satu Report Text sederhana (minimal 2 paragraf: General Classification & Description) tentang teknologi di jurusanmu!</label>
+            <textarea id="lkpd-t6" rows="5" class="w-full p-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brandBlue outline-none" placeholder="Write your Report Text here..."></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 8. MENU EVALUASI (25 SOAL)                                          -->
+    <!-- =================================================================== -->
+    <section id="page-evaluasi" class="page-view max-w-5xl mx-auto px-4 sm:px-6 py-8">
+      <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-extrabold text-rose-600 uppercase tracking-wider">Menu 6 • Assessment (25 Questions)</span>
+          <h2 class="font-display font-bold text-3xl text-slate-900">🏆 Evaluasi Pembelajaran</h2>
+        </div>
+        <div class="flex items-center gap-2 text-xs font-bold">
+          <span class="px-3 py-1 rounded-full bg-blue-100 text-brandBlueDark">15 MC (A-E)</span>
+          <span class="px-3 py-1 rounded-full bg-purple-100 text-brandPurpleDark">5 True/False</span>
+          <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800">5 Essay</span>
+        </div>
+      </div>
+
+      <!-- Active Quiz Container -->
+      <div id="eval-active-area" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left: Question Card -->
+        <div class="lg:col-span-8 bg-white rounded-3xl p-6 shadow-md space-y-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span id="eval-q-badge" class="px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-extrabold">Question 1 of 25</span>
+              <span id="eval-q-type" class="text-xs font-bold text-slate-500 uppercase">Multiple Choice</span>
+            </div>
+            <div id="eval-q-content" class="space-y-4"></div>
+            <div id="eval-feedback" class="hidden mt-4 p-4 rounded-2xl text-sm border"></div>
+          </div>
+
+          <div class="flex items-center justify-between pt-4 border-t">
+            <button id="eval-prev-btn" onclick="evalPrev()" class="btn-bounce px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">← Previous</button>
+            <div class="flex gap-2">
+              <button id="eval-next-btn" onclick="evalNext()" class="btn-bounce px-6 py-2.5 rounded-xl bg-brandBlue hover:bg-brandBlueDark text-white font-bold text-sm shadow">Next →</button>
+              <button id="eval-finish-btn" onclick="finishEvaluation()" class="hidden btn-bounce px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow">Selesai & Lihat Nilai</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Question Number Grid Indicator -->
+        <div class="lg:col-span-4 bg-white rounded-3xl p-5 shadow-md h-fit">
+          <h4 class="font-display font-bold text-sm text-slate-800 mb-3">Navigasi Nomor Soal (1-25)</h4>
+          <div id="eval-number-grid" class="grid grid-cols-5 gap-2"></div>
+          <div class="mt-4 pt-3 border-t text-[11px] text-slate-500 space-y-1">
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-brandBlue inline-block"></span> Soal Aktif</div>
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Sudah Dijawab</div>
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Belum Dijawab</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results Screen -->
+      <div id="eval-result-area" class="hidden bg-white rounded-3xl p-8 shadow-lg space-y-6"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 9. MENU PENGEMBANG                                                  -->
+    <!-- =================================================================== -->
+    <section id="page-pengembang" class="page-view max-w-4xl mx-auto px-4 sm:px-6 py-10">
+      <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-100">
+        <div class="bg-gradient-to-r from-brandBlueDark via-brandBlue to-brandPurple h-36 relative">
+          <div class="absolute -bottom-14 left-1/2 -translate-x-1/2 sm:left-10 sm:translate-x-0 w-28 h-28 rounded-3xl bg-brandYellow border-4 border-white shadow-lg flex items-center justify-center text-6xl">
+            👩‍🏫
+          </div>
+        </div>
+        <div class="pt-20 sm:pt-6 sm:pl-44 pb-8 px-6 sm:pr-8">
+          <span class="inline-block px-3 py-1 rounded-full bg-purple-100 text-brandPurpleDark text-xs font-extrabold uppercase tracking-wider mb-1">Profil Pengembang MPI</span>
+          <h2 class="font-display font-extrabold text-3xl text-slate-900">Endang Sulistiani, S.Pd.</h2>
+          <p class="text-brandBlue font-bold text-base">Guru Bahasa Inggris • SMK Perintis Adiluhur</p>
+          <p class="text-slate-600 leading-relaxed mt-4 text-sm sm:text-base">
+            Media Pembelajaran Interaktif Report Text dikembangkan untuk membantu peserta didik kelas XI Fase F memahami materi Report Text melalui pembelajaran digital yang interaktif, menarik, dan menyenangkan.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6">
+            <div class="bg-blue-50 p-4 rounded-2xl border border-blue-100 text-center">
+              <div class="text-2xl mb-1">🎯</div>
+              <div class="text-xs font-bold text-slate-500 uppercase">Kurikulum</div>
+              <div class="font-bold text-sm text-brandBlueDark">Kurikulum Merdeka</div>
+            </div>
+            <div class="bg-purple-50 p-4 rounded-2xl border border-purple-100 text-center">
+              <div class="text-2xl mb-1">📘</div>
+              <div class="text-xs font-bold text-slate-500 uppercase">Jenjang</div>
+              <div class="font-bold text-sm text-brandPurpleDark">SMK Kelas XI Fase F</div>
+            </div>
+            <div class="bg-yellow-50 p-4 rounded-2xl border border-yellow-200 text-center">
+              <div class="text-2xl mb-1">🏫</div>
+              <div class="text-xs font-bold text-slate-500 uppercase">Instansi</div>
+              <div class="font-bold text-sm text-amber-800">SMK Perintis Adiluhur</div>
+            </div>
+          </div>
+          <div class="mt-6">
+            <button onclick="navigateTo('dashboard')" class="btn-bounce px-6 py-3 rounded-xl bg-brandBlue hover:bg-brandBlueDark text-white font-bold text-sm shadow">← Kembali ke Dashboard</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="no-print text-center py-4 text-xs text-slate-500 bg-white border-t border-slate-200 mt-auto">
+    <strong>LET'S EXPLORE REPORT TEXT!</strong> • Developed by Endang Sulistiani, S.Pd. • SMK Perintis Adiluhur © 2026
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT LOGIC                                                      -->
+  <!-- ===================================================================== -->
+  <script>
+    // ---------- GLOBAL STATE & NAVIGATION ----------
+    const pageOrder = ['dashboard', 'materi', 'simulasi', 'praktikum', 'game', 'lkpd', 'evaluasi', 'pengembang'];
+    const pageTitles = {
+      dashboard: 'DASHBOARD UTAMA',
+      materi: 'MATERI REPORT TEXT',
+      simulasi: 'SIMULASI INTERAKTIF',
+      praktikum: 'PRAKTIKUM',
+      game: 'EDUCATIONAL GAMES',
+      lkpd: 'LKPD SISWA',
+      evaluasi: 'EVALUASI (25 SOAL)',
+      pengembang: 'PROFIL PENGEMBANG'
+    };
+    let currentPage = 'cover';
+    let isMuted = false;
+
+    // Web Audio API Context for Sound FX
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      return audioCtx;
+    }
+
+    function playSFX(type) {
+      if (isMuted) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        const now = ctx.currentTime;
+
+        if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(660, now + 0.08);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.start(now);
+          osc.stop(now + 0.09);
+        } else if (type === 'correct') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.1);
+          osc.frequency.setValueAtTime(783.99, now + 0.2);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        } else if (type === 'wrong') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(160, now + 0.2);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } else if (type === 'win') {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, i) => {
+            const o = ctx.createOscillator();
+            const g = ctx.createGain();
+            o.connect(g);
+            g.connect(ctx.destination);
+            o.type = 'triangle';
+            o.frequency.setValueAtTime(freq, now + i * 0.12);
+            g.gain.setValueAtTime(0.1, now + i * 0.12);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.12 + 0.28);
+            o.start(now + i * 0.12);
+            o.stop(now + i * 0.12 + 0.28);
+          });
+        }
+      } catch (e) {}
+    }
+
+    // ---------- WEB SPEECH API (TEXT-TO-SPEECH) ----------
+    let lastSpokenText = '';
+    let lastSpokenLang = 'en-US';
+
+    function speakText(text, lang = 'en-US') {
+      if (isMuted) {
+        showToast('Audio sedang di-mute. Klik ikon speaker untuk mengaktifkan.', 'warning');
+        return;
+      }
+      if (!('speechSynthesis' in window)) {
+        showToast('Browser tidak mendukung Text-to-Speech.', 'error');
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        lastSpokenText = text;
+        lastSpokenLang = lang;
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = lang;
+        utter.rate = 0.95;
+        utter.pitch = 1.05;
+
+        const voices = window.speechSynthesis.getVoices();
+        if (voices.length) {
+          const preferred = voices.find(v =>
+            v.lang.toLowerCase().startsWith(lang.slice(0, 2).toLowerCase()) &&
+            /female|samantha|zira|google|aria|damayanti|gadis/i.test(v.name)
+          ) || voices.find(v => v.lang.toLowerCase().startsWith(lang.slice(0, 2).toLowerCase()));
+          if (preferred) utter.voice = preferred;
+        }
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function pauseAudio() {
+      if ('speechSynthesis' in window) {
+        if (window.speechSynthesis.paused) {
+          window.speechSynthesis.resume();
+        } else {
+          window.speechSynthesis.pause();
+        }
+      }
+    }
+
+    function stopAudio() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    function toggleMute() {
+      isMuted = !isMuted;
+      if (isMuted) stopAudio();
+      document.getElementById('icon-sound-on').classList.toggle('hidden', isMuted);
+      document.getElementById('icon-sound-off').classList.toggle('hidden', !isMuted);
+      showToast(isMuted ? 'Audio dimatikan (Muted)' : 'Audio diaktifkan', 'info');
+    }
+
+    function playOpeningVoice() {
+      speakText("Welcome to Let's Explore Report Text! Interactive English Learning Media for SMK Perintis Adiluhur, Grade eleven, Fase F.", 'en-US');
+    }
+
+    // ---------- TOAST ----------
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        info: 'bg-brandBlue text-white',
+        success: 'bg-emerald-600 text-white',
+        warning: 'bg-amber-500 text-white',
+        error: 'bg-rose-600 text-white'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-lg text-sm font-bold animate-pop ${colors[type] || colors.info}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.3s';
+        setTimeout(() => el.remove(), 300);
+      }, 2800);
+    }
+
+    // ---------- NAVIGATION FUNCTIONS ----------
+    function navigateTo(pageId) {
+      playSFX('click');
+      stopAudio();
+      document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById(`page-${pageId}`);
+      if (target) target.classList.add('active');
+      currentPage = pageId;
+
+      const navbar = document.getElementById('global-navbar');
+      if (pageId === 'cover') {
+        navbar.classList.add('hidden');
+      } else {
+        navbar.classList.remove('hidden');
+        document.getElementById('nav-page-badge').textContent = pageTitles[pageId] || pageId.toUpperCase();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startLearning() {
+      playSFX('correct');
+      navigateTo('dashboard');
+      playOpeningVoice();
+    }
+
+    function exitToCover() {
+      stopAudio();
+      navigateTo('cover');
+    }
+
+    function navigateBack() {
+      const idx = pageOrder.indexOf(currentPage);
+      if (idx > 0) navigateTo(pageOrder[idx - 1]);
+      else navigateTo('dashboard');
+    }
+
+    function navigateNext() {
+      const idx = pageOrder.indexOf(currentPage);
+      if (idx >= 0 && idx < pageOrder.length - 1) navigateTo(pageOrder[idx + 1]);
+      else navigateTo('dashboard');
+    }
+
+    // ---------- 3. MATERI DATA & LOGIC ----------
+    const exampleTexts = [
+      {
+        theme: 'Animals',
+        emoji: '🦎',
+        color: 'from-emerald-500 to-teal-600',
+        title: 'Komodo Dragon',
+        gc: 'The Komodo dragon (Varanus komodoensis) is the largest living species of lizard in the world. It is a member of the monitor lizard family and is native to several Indonesian islands, including Komodo, Rinca, and Flores.',
+        desc: 'Komodo dragons can grow up to 3 meters in length and weigh around 70 kilograms. They have strong tails, sharp claws, and a venomous bite used to hunt prey such as deer and wild boar. Because of their limited habitat, Komodo dragons are protected by Indonesian law.'
+      },
+      {
+        theme: 'Plants',
+        emoji: '🌺',
+        color: 'from-rose-500 to-pink-600',
+        title: 'Rafflesia Arnoldii',
+        gc: 'Rafflesia arnoldii is a rare parasitic plant known for producing the largest individual flower on Earth. It is found in the rainforests of Sumatra and Bengkulu, Indonesia.',
+        desc: 'The flower can reach over 100 centimeters in diameter and weigh up to 10 kilograms. It has no roots, stems, or leaves of its own. When it blooms, it emits a strong odor similar to decaying flesh to attract pollinating flies.'
+      },
+      {
+        theme: 'Technology',
+        emoji: '🤖',
+        color: 'from-brandBlue to-indigo-600',
+        title: 'Artificial Intelligence (AI)',
+        gc: 'Artificial Intelligence, or AI, is a branch of computer science that enables machines to perform tasks that normally require human intelligence.',
+        desc: 'AI systems use algorithms and large amounts of data to learn patterns, recognize speech, translate languages, and make predictions. Today, AI is widely applied in healthcare, education, banking, and manufacturing industries.'
+      },
+      {
+        theme: 'Transportation',
+        emoji: '🚄',
+        color: 'from-sky-500 to-brandBlueDark',
+        title: 'High-Speed Train',
+        gc: 'A high-speed train is a type of passenger rail transport that operates significantly faster than conventional trains, usually exceeding 250 kilometers per hour.',
+        desc: 'High-speed trains run on specialized tracks using electric power and aerodynamic designs to reduce air resistance. They offer an efficient, comfortable, and environmentally friendly alternative to short-haul air travel.'
+      },
+      {
+        theme: 'Computer & Internet',
+        emoji: '☁️',
+        color: 'from-brandPurple to-fuchsia-600',
+        title: 'Cloud Computing',
+        gc: 'Cloud computing is the on-demand delivery of computing services—including servers, storage, databases, and software—over the Internet.',
+        desc: 'Instead of owning physical data centers, users and companies can access technology services as needed from cloud providers. It helps businesses reduce costs, scale easily, and collaborate from anywhere in the world.'
+      }
+    ];
+
+    const vocabList = [
+      { en: 'Factual', id: 'Berdasarkan fakta' },
+      { en: 'Phenomenon', id: 'Fenomena' },
+      { en: 'Habitat', id: 'Tempat tinggal alami' },
+      { en: 'Classification', id: 'Pengelompokan / Klasifikasi' },
+      { en: 'Observation', id: 'Pengamatan' },
+      { en: 'Technology', id: 'Teknologi' },
+      { en: 'Species', id: 'Spesies / Jenis' },
+      { en: 'Environment', id: 'Lingkungan' },
+      { en: 'Transmit', id: 'Mengirimkan / Menyalurkan' },
+      { en: 'Portable', id: 'Mudah dibawa' },
+      { en: 'Algorithm', id: 'Algoritma' },
+      { en: 'Aerodynamic', id: 'Aerodinamis' }
+    ];
+
+    function switchMateriTab(tab) {
+      playSFX('click');
+      document.querySelectorAll('.materi-tab').forEach(b => {
+        const active = b.dataset.tab === tab;
+        b.className = active
+          ? 'materi-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-brandBlue text-white shadow'
+          : 'materi-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border hover:bg-blue-50';
+      });
+      document.querySelectorAll('.materi-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`materi-tab-${tab}`).classList.remove('hidden');
+    }
+
+    function renderExampleText(index) {
+      const ex = exampleTexts[index];
+      const fullText = `${ex.title}. ${ex.gc} ${ex.desc}`;
+      document.querySelectorAll('.ex-theme-btn').forEach((b, i) => {
+        b.className = i === index
+          ? 'ex-theme-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-brandPurple text-white shadow'
+          : 'ex-theme-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border text-slate-700 hover:bg-purple-50';
+      });
+      document.getElementById('example-text-display').innerHTML = `
+        <div class="bg-gradient-to-r ${ex.color} text-white rounded-2xl p-6 mb-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div class="text-5xl">${ex.emoji}</div>
+            <div>
+              <div class="text-xs uppercase font-bold tracking-wider opacity-85">Theme: ${ex.theme}</div>
+              <h3 class="font-display font-extrabold text-2xl sm:text-3xl">${ex.title}</h3>
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="speakText(${JSON.stringify(fullText)}, 'en-US')" class="btn-bounce px-4 py-2 rounded-xl bg-brandYellow text-brandBlueDark font-bold text-xs shadow">▶ Play</button>
+            <button onclick="pauseAudio()" class="btn-bounce px-3 py-2 rounded-xl bg-white/20 text-white font-bold text-xs">⏸ Pause</button>
+            <button onclick="speakText(${JSON.stringify(fullText)}, 'en-US')" class="btn-bounce px-3 py-2 rounded-xl bg-white/20 text-white font-bold text-xs">↻ Replay</button>
+          </div>
+        </div>
+        <div class="space-y-4">
+          <div class="p-4 rounded-2xl bg-blue-50 border-l-4 border-brandBlue">
+            <span class="text-xs font-extrabold text-brandBlueDark uppercase">General Classification</span>
+            <p class="text-slate-800 mt-1 leading-relaxed">${ex.gc}</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-yellow-50 border-l-4 border-brandYellow">
+            <span class="text-xs font-extrabold text-amber-800 uppercase">Description</span>
+            <p class="text-slate-800 mt-1 leading-relaxed">${ex.desc}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function initMateri() {
+      const btnWrap = document.getElementById('example-theme-buttons');
+      btnWrap.innerHTML = exampleTexts.map((ex, i) =>
+        `<button onclick="renderExampleText(${i})" class="ex-theme-btn">${ex.emoji} ${ex.theme}</button>`
+      ).join('');
+      renderExampleText(0);
+
+      document.getElementById('vocab-grid').innerHTML = vocabList.map(v => `
+        <div class="flex items-center justify-between p-4 rounded-2xl bg-slate-50 border border-slate-200 hover:border-brandBlue transition">
+          <div>
+            <div class="font-display font-bold text-brandBlueDark">${v.en}</div>
+            <div class="text-xs text-slate-600">${v.id}</div>
+          </div>
+          <button onclick="speakText('${v.en}', 'en-US')" class="btn-bounce w-9 h-9 rounded-xl bg-blue-100 hover:bg-blue-200 text-brandBlue flex items-center justify-center" title="Pronounce">🔊</button>
+        </div>
+      `).join('');
+    }
+
+    // ---------- 4. SIMULASI ----------
+    function switchSimTab(num) {
+      playSFX('click');
+      document.querySelectorAll('.sim-tab').forEach(b => {
+        b.className = b.dataset.sim == num
+          ? 'sim-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-brandPurple text-white shadow'
+          : 'sim-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border hover:bg-purple-50';
+      });
+      document.querySelectorAll('.sim-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`sim-panel-${num}`).classList.remove('hidden');
+    }
+
+    const sim1Data = [
+      {
+        text: 'A solar panel is a device that converts sunlight directly into electricity using photovoltaic cells.',
+        answer: 'General Classification'
+      },
+      {
+        text: 'Most solar panels are installed on rooftops where they receive maximum sunlight. They are made of silicon layers and produce clean, renewable energy without air pollution.',
+        answer: 'Description'
+      }
+    ];
+
+    function resetSim1() {
+      document.getElementById('sim1-container').innerHTML = sim1Data.map((d, i) => `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <p class="text-slate-800 text-sm sm:text-base"><strong>Paragraph ${i + 1}:</strong> "${d.text}"</p>
+          <div class="flex flex-wrap items-center gap-3">
+            <select id="sim1-sel-${i}" class="px-3 py-2 rounded-xl border border-purple-300 bg-white text-sm font-bold text-brandPurpleDark">
+              <option value="">-- Pilih Struktur --</option>
+              <option value="General Classification">General Classification</option>
+              <option value="Description">Description</option>
+            </select>
+            <span id="sim1-res-${i}" class="text-xs font-bold"></span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function checkSim1() {
+      let ok = 0;
+      sim1Data.forEach((d, i) => {
+        const val = document.getElementById(`sim1-sel-${i}`).value;
+        const res = document.getElementById(`sim1-res-${i}`);
+        if (val === d.answer) {
+          ok++;
+          res.textContent = '✅ Benar!';
+          res.className = 'text-xs font-bold text-emerald-600';
+        } else {
+          res.textContent = `❌ Kurang tepat (Jawaban: ${d.answer})`;
+          res.className = 'text-xs font-bold text-rose-600';
+        }
+      });
+      playSFX(ok === sim1Data.length ? 'correct' : 'wrong');
+      showToast(`Kamu menjawab ${ok}/${sim1Data.length} benar!`, ok === sim1Data.length ? 'success' : 'warning');
+    }
+
+    const sim2Data = [
+      {
+        q: 'In "Computers <b>process</b> data quickly", what is the word "process"?',
+        opts: ['Action Verb', 'Relating Verb', 'General Noun', 'Adjective'],
+        ans: 'Action Verb'
+      },
+      {
+        q: 'In "A smartphone <b>is</b> a portable device", what is the word "is"?',
+        opts: ['Technical Term', 'Relating Verb', 'Action Verb', 'Past Tense'],
+        ans: 'Relating Verb'
+      },
+      {
+        q: 'Which word is a <b>Technical Term</b> in a Report Text about Internet?',
+        opts: ['Happy', 'Bandwidth', 'Table', 'Running'],
+        ans: 'Bandwidth'
+      }
+    ];
+
+    function initSim2() {
+      document.getElementById('sim2-container').innerHTML = sim2Data.map((item, i) => `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="text-sm font-bold text-slate-800">${i + 1}. ${item.q}</div>
+          <div class="flex flex-wrap gap-2">
+            ${item.opts.map(o => `
+              <button onclick="checkSim2(${i}, '${o}', '${item.ans}', this)" class="px-3 py-1.5 rounded-xl border bg-white hover:bg-purple-50 text-xs font-bold text-slate-700">${o}</button>
+            `).join('')}
+          </div>
+          <div id="sim2-fb-${i}" class="text-xs font-bold"></div>
+        </div>
+      `).join('');
+    }
+
+    function checkSim2(i, chosen, ans, btn) {
+      const fb = document.getElementById(`sim2-fb-${i}`);
+      if (chosen === ans) {
+        fb.textContent = '✅ Great job! Correct answer.';
+        fb.className = 'text-xs font-bold text-emerald-600';
+        playSFX('correct');
+      } else {
+        fb.textContent = `❌ Not quite. The correct answer is ${ans}.`;
+        fb.className = 'text-xs font-bold text-rose-600';
+        playSFX('wrong');
+      }
+    }
+
+    const listeningPassage = "Electric vehicles, or EVs, are automobiles powered by electric motors instead of gasoline engines. They use rechargeable battery packs to store electricity. Electric vehicles produce zero tailpipe emissions, making them much cleaner for the environment.";
+    function playListeningAudio() { speakText(listeningPassage, 'en-US'); }
+    function replayListeningAudio() { speakText(listeningPassage, 'en-US'); }
+
+    const sim3Data = [
+      {
+        q: 'What powers electric vehicles (EVs)?',
+        opts: ['Gasoline engines', 'Electric motors', 'Steam boilers'],
+        ans: 'Electric motors'
+      },
+      {
+        q: 'How do EVs store electricity?',
+        opts: ['Fuel tanks', 'Rechargeable battery packs', 'Solar mirrors'],
+        ans: 'Rechargeable battery packs'
+      }
+    ];
+
+    function initSim3() {
+      document.getElementById('sim3-questions').innerHTML = sim3Data.map((item, i) => `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="text-sm font-bold text-slate-800">${i + 1}. ${item.q}</div>
+          <div class="flex flex-wrap gap-2">
+            ${item.opts.map(o => `
+              <button onclick="checkSim3(${i}, '${o}', '${item.ans}')" class="px-3 py-1.5 rounded-xl border bg-white hover:bg-blue-50 text-xs font-bold">${o}</button>
+            `).join('')}
+          </div>
+          <div id="sim3-fb-${i}" class="text-xs font-bold"></div>
+        </div>
+      `).join('');
+    }
+    function checkSim3(i, chosen, ans) {
+      const fb = document.getElementById(`sim3-fb-${i}`);
+      if (chosen === ans) {
+        fb.textContent = '✅ Correct! Your listening is awesome!';
+        fb.className = 'text-xs font-bold text-emerald-600';
+        playSFX('correct');
+      } else {
+        fb.textContent = `❌ Try again! Correct answer: ${ans}`;
+        fb.className = 'text-xs font-bold text-rose-600';
+        playSFX('wrong');
+      }
+    }
+
+    // ---------- 5. PRAKTIKUM ----------
+    function switchPrakTab(num) {
+      playSFX('click');
+      document.querySelectorAll('.prak-tab').forEach(b => {
+        b.className = b.dataset.prak == num
+          ? 'prak-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 text-white shadow'
+          : 'prak-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border hover:bg-yellow-50';
+      });
+      document.querySelectorAll('.prak-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`prak-panel-${num}`).classList.remove('hidden');
+    }
+
+    let prak1Order = [2, 0, 1];
+    const prak1Items = [
+      'A Printer',
+      'A printer is an output device that produces physical copies of digital documents or images onto paper.',
+      'Common types of printers include inkjet and laser printers. They are widely used in offices, schools, and homes.'
+    ];
+
+    function renderPrak1() {
+      document.getElementById('prak1-list').innerHTML = prak1Order.map((origIdx, pos) => `
+        <div class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-amber-50 border border-amber-200">
+          <div class="text-sm text-slate-800"><span class="font-extrabold text-amber-700 mr-2">#${pos + 1}</span>${prak1Items[origIdx]}</div>
+          <div class="flex flex-col gap-1 shrink-0">
+            <button onclick="movePrak1(${pos}, -1)" class="px-2 py-0.5 rounded bg-white border text-xs font-bold hover:bg-amber-100">▲</button>
+            <button onclick="movePrak1(${pos}, 1)" class="px-2 py-0.5 rounded bg-white border text-xs font-bold hover:bg-amber-100">▼</button>
+          </div>
+        </div>
+      `).join('');
+    }
+    function movePrak1(pos, dir) {
+      const target = pos + dir;
+      if (target < 0 || target >= prak1Order.length) return;
+      [prak1Order[pos], prak1Order[target]] = [prak1Order[target], prak1Order[pos]];
+      playSFX('click');
+      renderPrak1();
+    }
+    function checkPrak1() {
+      const correct = prak1Order.every((v, i) => v === i);
+      const fb = document.getElementById('prak1-feedback');
+      fb.classList.remove('hidden');
+      if (correct) {
+        fb.className = 'p-4 rounded-2xl text-sm font-bold bg-emerald-100 text-emerald-800';
+        fb.textContent = '🎉 Sempurna! Urutan Report Text sudah tepat (Title → General Classification → Description).';
+        playSFX('win');
+      } else {
+        fb.className = 'p-4 rounded-2xl text-sm font-bold bg-rose-100 text-rose-800';
+        fb.textContent = '❌ Urutan belum tepat. Ingat: Judul → Definisi Umum → Deskripsi!';
+        playSFX('wrong');
+      }
+    }
+    function resetPrak1() {
+      prak1Order = [2, 0, 1];
+      document.getElementById('prak1-feedback').classList.add('hidden');
+      renderPrak1();
+    }
+
+    function checkPrak2() {
+      const ans = { 'blank-1': 'is', 'blank-2': 'connect', 'blank-3': 'waves', 'blank-4': 'widely', 'blank-5': 'places' };
+      let score = 0;
+      Object.keys(ans).forEach(id => {
+        const el = document.getElementById(id);
+        if (el.value === ans[id]) {
+          score++;
+          el.classList.add('border-emerald-500', 'bg-emerald-50');
+          el.classList.remove('border-rose-500');
+        } else {
+          el.classList.add('border-rose-500');
+          el.classList.remove('border-emerald-500', 'bg-emerald-50');
+        }
+      });
+      const fb = document.getElementById('prak2-feedback');
+      fb.classList.remove('hidden');
+      fb.className = score === 5
+        ? 'p-4 rounded-2xl text-sm font-bold bg-emerald-100 text-emerald-800'
+        : 'p-4 rounded-2xl text-sm font-bold bg-amber-100 text-amber-800';
+      fb.textContent = score === 5 ? '🎉 Hebat! Semua jawaban (5/5) benar!' : `Skor kamu: ${score}/5. Perbaiki kotak yang berwarna merah.`;
+      playSFX(score === 5 ? 'correct' : 'wrong');
+    }
+    function resetPrak2() {
+      ['blank-1','blank-2','blank-3','blank-4','blank-5'].forEach(id => {
+        const el = document.getElementById(id);
+        el.value = '';
+        el.className = 'mx-1 px-2 py-1 rounded-lg border-2 border-amber-300 bg-white font-bold text-brandBlueDark';
+      });
+      document.getElementById('prak2-feedback').classList.add('hidden');
+    }
+
+    function saveOwnReport() {
+      const data = {
+        theme: document.getElementById('own-theme').value,
+        title: document.getElementById('own-title').value.trim() || 'Untitled Report',
+        gc: document.getElementById('own-gc').value.trim(),
+        desc: document.getElementById('own-desc').value.trim()
+      };
+      localStorage.setItem('mpi_own_report', JSON.stringify(data));
+      const preview = document.getElementById('own-preview');
+      preview.classList.remove('hidden');
+      preview.innerHTML = `
+        <div class="text-xs font-extrabold uppercase text-brandBlue mb-1">Preview (${data.theme})</div>
+        <h4 class="font-display font-bold text-xl text-slate-900 mb-2">${data.title}</h4>
+        <p class="text-sm text-slate-700 mb-2"><strong>General Classification:</strong> ${data.gc || '-'}</p>
+        <p class="text-sm text-slate-700"><strong>Description:</strong> ${data.desc || '-'}</p>
+      `;
+      playSFX('correct');
+      showToast('Report Text berhasil disimpan!', 'success');
+    }
+
+    // ---------- 6. GAMES ----------
+    function switchGameTab(num) {
+      playSFX('click');
+      document.querySelectorAll('.game-tab').forEach(b => {
+        b.className = b.dataset.game == num
+          ? 'game-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow'
+          : 'game-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border hover:bg-emerald-50';
+      });
+      document.querySelectorAll('.game-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`game-panel-${num}`).classList.remove('hidden');
+    }
+
+    // GAME 1: Match the Words
+    const g1Pairs = [
+      { en: 'Environment', id: 'Lingkungan' },
+      { en: 'Species', id: 'Spesies / Jenis' },
+      { en: 'Transmit', id: 'Mengirimkan' },
+      { en: 'Factual', id: 'Berdasarkan fakta' },
+      { en: 'Habitat', id: 'Tempat tinggal alami' }
+    ];
+    let g1SelectedEn = null;
+    let g1Matched = 0;
+    let g1Score = 0;
+
+    function initGame1() {
+      g1SelectedEn = null;
+      g1Matched = 0;
+      g1Score = 0;
+      document.getElementById('g1-score').textContent = '0';
+      document.getElementById('g1-done').classList.add('hidden');
+      const shuffledId = [...g1Pairs].sort(() => Math.random() - 0.5);
+      document.getElementById('g1-en').innerHTML = g1Pairs.map(p =>
+        `<button onclick="selectG1En('${p.en}', this)" class="g1-en-btn w-full p-3 rounded-xl border-2 border-blue-200 bg-blue-50 font-bold text-brandBlueDark hover:bg-blue-100 transition">${p.en}</button>`
+      ).join('');
+      document.getElementById('g1-id').innerHTML = shuffledId.map(p =>
+        `<button onclick="selectG1Id('${p.en}', this)" class="g1-id-btn w-full p-3 rounded-xl border-2 border-purple-200 bg-purple-50 font-bold text-brandPurpleDark hover:bg-purple-100 transition">${p.id}</button>`
+      ).join('');
+    }
+    function selectG1En(enKey, btn) {
+      if (btn.disabled) return;
+      document.querySelectorAll('.g1-en-btn').forEach(b => b.classList.remove('ring-4', 'ring-brandYellow'));
+      btn.classList.add('ring-4', 'ring-brandYellow');
+      g1SelectedEn = { key: enKey, btn };
+      playSFX('click');
+    }
+    function selectG1Id(enKey, btn) {
+      if (!g1SelectedEn || btn.disabled) return;
+      if (g1SelectedEn.key === enKey) {
+        g1SelectedEn.btn.disabled = true;
+        btn.disabled = true;
+        g1SelectedEn.btn.className = 'w-full p-3 rounded-xl bg-emerald-500 text-white font-bold opacity-80';
+        btn.className = 'w-full p-3 rounded-xl bg-emerald-500 text-white font-bold opacity-80';
+        g1SelectedEn = null;
+        g1Matched++;
+        g1Score += 20;
+        document.getElementById('g1-score').textContent = g1Score;
+        playSFX('correct');
+        if (g1Matched === g1Pairs.length) {
+          const done = document.getElementById('g1-done');
+          done.classList.remove('hidden');
+          done.textContent = '🎉 Awesome! All words matched! You got 100 points!';
+          playSFX('win');
+        }
+      } else {
+        playSFX('wrong');
+        showToast('Belum cocok! Coba pasangan lain.', 'warning');
+      }
+    }
+
+    // GAME 2: Quick Quiz (10 Qs)
+    const g2Questions = [
+      { q: 'What is the main purpose of Report Text?', opts: ['To entertain readers', 'To give factual information in general', 'To tell a past story'], a: 1 },
+      { q: 'Which tense is mostly used in Report Text?', opts: ['Simple Past Tense', 'Simple Present Tense', 'Future Tense'], a: 1 },
+      { q: 'What is the first part of Report Text generic structure?', opts: ['Orientation', 'General Classification', 'Complication'], a: 1 },
+      { q: 'Which is an example of a General Noun?', opts: ['My cat Milo', 'Lions', 'Mr. Budi'], a: 1 },
+      { q: 'Relating verbs include words like...', opts: ['is, are, has, have', 'jumped, ran, ate', 'will, shall'], a: 0 },
+      { q: 'Report Text is based on...', opts: ['Personal imagination', 'Facts & observation', 'Myths and legends'], a: 1 },
+      { q: 'The second part of Report Text is...', opts: ['Description', 'Re-orientation', 'Resolution'], a: 0 },
+      { q: 'Which topic is suitable for Report Text?', opts: ['My Last Holiday', 'Cloud Computing', 'How to Make Tea'], a: 1 },
+      { q: '"Komodo dragons live in Indonesia." This shows...', opts: ['Simple Present Tense', 'Simple Past Tense', 'Passive Voice'], a: 0 },
+      { q: 'Which word is a technical term?', opts: ['Photosynthesis', 'Beautiful', 'Yesterday'], a: 0 }
+    ];
+    let g2Idx = 0;
+    let g2Score = 0;
+    function initGame2() {
+      g2Idx = 0;
+      g2Score = 0;
+      document.getElementById('g2-score').textContent = '0';
+      renderGame2();
+    }
+    function renderGame2() {
+      const area = document.getElementById('g2-area');
+      if (g2Idx >= g2Questions.length) {
+        document.getElementById('g2-progress').style.width = '100%';
+        const msg = g2Score >= 80 ? '🌟 Amazing! You are a Report Text Master!' : '💪 Good effort! Keep practicing!';
+        area.innerHTML = `
+          <div class="text-center py-8 space-y-4">
+            <div class="text-5xl">🏆</div>
+            <div class="font-display font-extrabold text-2xl text-slate-900">Final Score: ${g2Score} / 100</div>
+            <p class="text-emerald-700 font-bold">${msg}</p>
+            <button onclick="initGame2()" class="btn-bounce px-6 py-3 rounded-xl bg-emerald-600 text-white font-bold shadow">↻ Play Again</button>
+          </div>`;
+        playSFX('win');
+        return;
+      }
+      const q = g2Questions[g2Idx];
+      document.getElementById('g2-progress').style.width = `${((g2Idx + 1) / g2Questions.length) * 100}%`;
+      area.innerHTML = `
+        <div class="space-y-4">
+          <div class="text-xs font-extrabold text-slate-500 uppercase">Question ${g2Idx + 1} of 10</div>
+          <h4 class="font-display font-bold text-lg text-slate-900">${q.q}</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            ${q.opts.map((o, i) => `
+              <button onclick="answerGame2(${i})" class="btn-bounce p-4 rounded-2xl border-2 border-slate-200 hover:border-emerald-500 hover:bg-emerald-50 font-bold text-sm text-left">${o}</button>
+            `).join('')}
+          </div>
+        </div>`;
+    }
+    function answerGame2(choice) {
+      if (choice === g2Questions[g2Idx].a) {
+        g2Score += 10;
+        document.getElementById('g2-score').textContent = g2Score;
+        playSFX('correct');
+        showToast('Correct! +10', 'success');
+      } else {
+        playSFX('wrong');
+        showToast('Oops, wrong answer!', 'error');
+      }
+      g2Idx++;
+      renderGame2();
+    }
+
+    // GAME 3: Arrange the Text
+    let g3Order = [2, 0, 1];
+    const g3Sentences = [
+      'Dolphins are intelligent marine mammals found in oceans worldwide.',
+      'They communicate with each other using clicks and whistles.',
+      'Most dolphins live in social groups called pods and feed on fish.'
+    ];
+    function initGame3() {
+      g3Order = [2, 0, 1];
+      document.getElementById('g3-feedback').classList.add('hidden');
+      renderGame3();
+    }
+    function renderGame3() {
+      document.getElementById('g3-list').innerHTML = g3Order.map((orig, pos) => `
+        <div class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-purple-50 border border-purple-200">
+          <span class="text-sm font-medium text-slate-800"><b>${pos + 1}.</b> ${g3Sentences[orig]}</span>
+          <div class="flex flex-col gap-1">
+            <button onclick="moveG3(${pos},-1)" class="px-2 py-0.5 rounded bg-white border text-xs font-bold">▲</button>
+            <button onclick="moveG3(${pos},1)" class="px-2 py-0.5 rounded bg-white border text-xs font-bold">▼</button>
+          </div>
+        </div>`).join('');
+    }
+    function moveG3(pos, dir) {
+      const t = pos + dir;
+      if (t < 0 || t >= g3Order.length) return;
+      [g3Order[pos], g3Order[t]] = [g3Order[t], g3Order[pos]];
+      playSFX('click');
+      renderGame3();
+    }
+    function checkGame3() {
+      const ok = g3Order.every((v, i) => v === i);
+      const fb = document.getElementById('g3-feedback');
+      fb.classList.remove('hidden');
+      if (ok) {
+        document.getElementById('g3-score').textContent = '100';
+        fb.className = 'p-4 rounded-2xl text-sm font-bold bg-emerald-100 text-emerald-800';
+        fb.textContent = '🎉 Fantastic! Correct order! +100 points!';
+        playSFX('win');
+      } else {
+        fb.className = 'p-4 rounded-2xl text-sm font-bold bg-rose-100 text-rose-800';
+        fb.textContent = '❌ Not yet! Start with the general definition of dolphins.';
+        playSFX('wrong');
+      }
+    }
+
+    // ---------- 7. LKPD LOCALSTORAGE ----------
+    const lkpdFields = ['lkpd-nama','lkpd-kelas','lkpd-jurusan','lkpd-tanggal','lkpd-t1','lkpd-t2','lkpd-t3','lkpd-t4','lkpd-t5','lkpd-t6'];
+    function saveLKPD() {
+      const data = {};
+      lkpdFields.forEach(id => data[id] = document.getElementById(id).value);
+      localStorage.setItem('mpi_lkpd_data', JSON.stringify(data));
+      playSFX('correct');
+      showToast('LKPD berhasil disimpan di perangkat ini!', 'success');
+    }
+    function loadLKPD() {
+      const raw = localStorage.getItem('mpi_lkpd_data');
+      if (!raw) return;
+      try {
+        const data = JSON.parse(raw);
+        lkpdFields.forEach(id => {
+          if (data[id] !== undefined) document.getElementById(id).value = data[id];
+        });
+      } catch (e) {}
+    }
+
+    // ---------- 8. EVALUASI (25 SOAL) ----------
+    const evalQuestions = [
+      // 15 Multiple Choice (A-E)
+      { type: 'mc', q: 'What is the main social function of a Report Text?', opts: ['To amuse the readers with a fictional story', 'To persuade readers to buy a product', 'To present factual information about something in general', 'To explain steps in making something', 'To retell past personal experiences'], ans: 2, exp: 'Report Text bertujuan menyampaikan informasi faktual tentang sesuatu secara umum berdasarkan pengamatan atau penelitian.' },
+      { type: 'mc', q: 'Which of the following is the correct Generic Structure of Report Text?', opts: ['Orientation – Events – Re-orientation', 'General Classification – Description', 'Goal – Materials – Steps', 'Thesis – Arguments – Reiteration', 'Orientation – Complication – Resolution'], ans: 1, exp: 'Struktur umum Report Text terdiri dari General Classification dan Description.' },
+      { type: 'mc', q: 'Which tense is predominantly used in Report Text?', opts: ['Simple Past Tense', 'Past Continuous Tense', 'Simple Present Tense', 'Present Perfect Continuous', 'Past Perfect Tense'], ans: 2, exp: 'Report Text menggunakan Simple Present Tense untuk menyatakan fakta umum.' },
+      { type: 'mc', q: 'The sentence "Komodo dragons are the largest living lizards on Earth" belongs to which part?', opts: ['Description', 'General Classification', 'Re-orientation', 'Resolution', 'Conclusion'], ans: 1, exp: 'Kalimat tersebut mengklasifikasikan Komodo dragon secara umum.' },
+      { type: 'mc', q: 'Which of the following is an example of a General Noun?', opts: ['My pet dog Max', 'Bandar Lampung', 'Smartphones', 'Mr. Andi', 'Rina’s laptop'], ans: 2, exp: 'Smartphones adalah kata benda umum (general noun) yang merujuk pada kelompok benda secara umum.' },
+      { type: 'mc', q: 'In Report Text, words like "is", "are", "has", and "have" are called...', opts: ['Action Verbs', 'Relating Verbs', 'Past Verbs', 'Adverbs', 'Conjunctions'], ans: 1, exp: 'Relating verbs (linking verbs) menghubungkan subjek dengan deskripsi atau klasifikasinya.' },
+      { type: 'mc', q: 'Which topic is MOST appropriate for a Report Text?', opts: ['My Unforgettable Trip to Bali', 'How to Install Windows 11', 'Cloud Computing Technology', 'Why Students Should Wear Uniforms', 'The Legend of Tangkuban Perahu'], ans: 2, exp: 'Cloud Computing adalah topik faktual/ilmiah yang cocok untuk Report Text.' },
+      { type: 'mc', q: 'Read: "Rafflesia arnoldii emits a strong odor to attract flies." The word "emits" is an example of...', opts: ['Technical term', 'Relating verb', 'Action verb', 'General noun', 'Pronoun'], ans: 2, exp: '"Emits" (mengeluarkan) adalah kata kerja tindakan (action verb).' },
+      { type: 'mc', q: 'What distinguishes Report Text from Descriptive Text?', opts: ['Report Text describes a general class; Descriptive Text describes a specific object', 'Report Text uses Past Tense', 'Report Text is always fictional', 'Descriptive Text has no adjectives', 'Both are exactly the same'], ans: 0, exp: 'Report Text bersifat umum (general), sedangkan Descriptive Text bersifat khusus (specific).' },
+      { type: 'mc', q: 'Which of the following words is a Technical Term in Information Technology?', opts: ['Algorithm', 'Mountain', 'Elephant', 'Breakfast', 'Notebook'], ans: 0, exp: 'Algorithm adalah istilah teknis dalam bidang teknologi informasi.' },
+      { type: 'mc', q: '"High-speed trains run on specialized tracks." The verb "run" is in...', opts: ['Verb-ing form', 'Simple Present Tense', 'Simple Past Tense', 'Future Tense', 'Passive Voice'], ans: 1, exp: 'Menggunakan kata kerja bentuk pertama (Simple Present Tense) untuk fakta umum.' },
+      { type: 'mc', q: '(HOTS) Why do writers avoid using personal pronouns like "I" or "we" in Report Text?', opts: ['To make the text shorter', 'To maintain objectivity and factual tone', 'Because it is forbidden in English', 'To make it sound like a fairy tale', 'To confuse the readers'], ans: 1, exp: 'Menghindari kata ganti orang pertama menjaga teks tetap objektif dan ilmiah.' },
+      { type: 'mc', q: '(HOTS) If a text explains about "My Gaming Laptop named Acer Nitro 5", it is most likely a...', opts: ['Report Text', 'Descriptive Text', 'Procedure Text', 'Recount Text', 'Narrative Text'], ans: 1, exp: 'Karena objeknya spesifik milik penulis ("My Gaming Laptop"), maka itu Descriptive Text.' },
+      { type: 'mc', q: 'Which part of Report Text tells about physical qualities, habits, or uses?', opts: ['General Classification', 'Description', 'Orientation', 'Argument', 'Complication'], ans: 1, exp: 'Description memuat detail fisik, kebiasaan, perilaku, atau kegunaan.' },
+      { type: 'mc', q: '"Solar panels convert sunlight into electricity." What does "convert" mean?', opts: ['Destroy', 'Transform / change', 'Hide', 'Ignore', 'Freeze'], ans: 1, exp: 'Convert berarti mengubah atau mengonversi.' },
+
+      // 5 True / False
+      { type: 'tf', q: 'True or False: Report Text uses Simple Past Tense as its dominant tense.', ans: false, exp: 'Salah. Report Text menggunakan Simple Present Tense.' },
+      { type: 'tf', q: 'True or False: General Classification introduces the general subject of the report.', ans: true, exp: 'Benar. General Classification memperkenalkan subjek secara umum.' },
+      { type: 'tf', q: 'True or False: Technical terms are commonly found in Report Text.', ans: true, exp: 'Benar. Istilah teknis/ilmiah sering digunakan dalam Report Text.' },
+      { type: 'tf', q: 'True or False: Report Text aims to entertain readers with imaginary stories.', ans: false, exp: 'Salah. Itu adalah tujuan Narrative Text.' },
+      { type: 'tf', q: 'True or False: "Lizards", "computers", and "plants" are examples of general nouns.', ans: true, exp: 'Benar. Ketiganya merujuk pada kategori/kelompok umum.' },
+
+      // 5 Essay (Rubric Graded)
+      { type: 'essay', q: 'Explain in your own words the difference between Report Text and Descriptive Text!' },
+      { type: 'essay', q: 'Write two sentences using Simple Present Tense and relating verbs about a smartphone!' },
+      { type: 'essay', q: 'Mention 3 technical terms related to your vocational major (jurusan) and explain their meanings!' },
+      { type: 'essay', q: 'Why is factual observation important before writing a Report Text?' },
+      { type: 'essay', q: 'Write a short General Classification paragraph (2-3 sentences) about the Internet!' }
+    ];
+
+    let evalIdx = 0;
+    let evalAnswers = new Array(evalQuestions.length).fill(null);
+
+    function renderEvalNav() {
+      document.getElementById('eval-number-grid').innerHTML = evalQuestions.map((_, i) => {
+        let cls = 'bg-slate-200 text-slate-700 hover:bg-slate-300';
+        if (i === evalIdx) cls = 'bg-brandBlue text-white ring-2 ring-brandYellow';
+        else if (evalAnswers[i] !== null && evalAnswers[i] !== '') cls = 'bg-emerald-500 text-white';
+        return `<button onclick="goEval(${i})" class="w-full aspect-square rounded-xl font-bold text-xs transition ${cls}">${i + 1}</button>`;
+      }).join('');
+    }
+
+    function goEval(i) {
+      evalIdx = i;
+      renderEvalQuestion();
+    }
+
+    function renderEvalQuestion() {
+      const q = evalQuestions[evalIdx];
+      document.getElementById('eval-q-badge').textContent = `Question ${evalIdx + 1} of ${evalQuestions.length}`;
+      document.getElementById('eval-q-type').textContent = q.type === 'mc' ? 'Multiple Choice (A-E)' : q.type === 'tf' ? 'True or False' : 'Essay (Rubric)';
+      document.getElementById('eval-prev-btn').disabled = evalIdx === 0;
+      document.getElementById('eval-next-btn').classList.toggle('hidden', evalIdx === evalQuestions.length - 1);
+      document.getElementById('eval-finish-btn').classList.toggle('hidden', evalIdx !== evalQuestions.length - 1);
+
+      const fb = document.getElementById('eval-feedback');
+      fb.classList.add('hidden');
+
+      let html = `<h3 class="font-display font-bold text-lg text-slate-900 leading-snug">${q.q}</h3>`;
+      if (q.type === 'mc') {
+        const letters = ['A','B','C','D','E'];
+        html += `<div class="space-y-2.5 mt-4">` + q.opts.map((o, idx) => {
+          const selected = evalAnswers[evalIdx] === idx;
+          return `<button onclick="answerEval(${idx})" class="w-full text-left p-3.5 rounded-2xl border-2 transition flex items-center gap-3 text-sm font-semibold ${selected ? 'border-brandBlue bg-blue-50 text-brandBlueDark' : 'border-slate-200 hover:border-brandBlue/50'}">
+            <span class="w-7 h-7 shrink-0 rounded-lg ${selected ? 'bg-brandBlue text-white' : 'bg-slate-100 text-slate-700'} flex items-center justify-center font-bold text-xs">${letters[idx]}</span>
+            <span>${o}</span>
+          </button>`;
+        }).join('') + `</div>`;
+        if (evalAnswers[evalIdx] !== null) {
+          const isRight = evalAnswers[evalIdx] === q.ans;
+          fb.classList.remove('hidden');
+          fb.className = `mt-4 p-4 rounded-2xl text-sm border ${isRight ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-rose-50 border-rose-200 text-rose-800'}`;
+          fb.innerHTML = `<strong>${isRight ? '✅ Jawaban Benar!' : '❌ Kurang Tepat.'}</strong><br/><span class="text-xs">Pembahasan: ${q.exp}</span>`;
+        }
+      } else if (q.type === 'tf') {
+        html += `<div class="grid grid-cols-2 gap-4 mt-4">
+          <button onclick="answerEval(true)" class="p-4 rounded-2xl border-2 font-bold text-base transition ${evalAnswers[evalIdx] === true ? 'border-emerald-500 bg-emerald-50 text-emerald-800' : 'border-slate-200 hover:bg-emerald-50'}">✅ TRUE</button>
+          <button onclick="answerEval(false)" class="p-4 rounded-2xl border-2 font-bold text-base transition ${evalAnswers[evalIdx] === false ? 'border-rose-500 bg-rose-50 text-rose-800' : 'border-slate-200 hover:bg-rose-50'}">❌ FALSE</button>
+        </div>`;
+        if (evalAnswers[evalIdx] !== null) {
+          const isRight = evalAnswers[evalIdx] === q.ans;
+          fb.classList.remove('hidden');
+          fb.className = `mt-4 p-4 rounded-2xl text-sm border ${isRight ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-rose-50 border-rose-200 text-rose-800'}`;
+          fb.innerHTML = `<strong>${isRight ? '✅ Jawaban Benar!' : '❌ Kurang Tepat.'}</strong><br/><span class="text-xs">Pembahasan: ${q.exp}</span>`;
+        }
+      } else {
+        const val = evalAnswers[evalIdx] || '';
+        html += `<textarea oninput="evalAnswers[${evalIdx}] = this.value; renderEvalNav();" rows="4" placeholder="Write your essay answer here..." class="w-full mt-4 p-4 rounded-2xl border-2 border-slate-200 focus:border-brandBlue outline-none text-sm">${val}</textarea>
+        <p class="text-xs text-amber-700 bg-amber-50 p-3 rounded-xl border border-amber-200 mt-2">ℹ️ Soal essay akan dinilai oleh guru menggunakan rubrik penilaian (bukan skor otomatis).</p>`;
+      }
+      document.getElementById('eval-q-content').innerHTML = html;
+      renderEvalNav();
+    }
+
+    function answerEval(val) {
+      evalAnswers[evalIdx] = val;
+      const q = evalQuestions[evalIdx];
+      playSFX(val === q.ans ? 'correct' : 'wrong');
+      renderEvalQuestion();
+    }
+    function evalPrev() { if (evalIdx > 0) { evalIdx--; renderEvalQuestion(); } }
+    function evalNext() { if (evalIdx < evalQuestions.length - 1) { evalIdx++; renderEvalQuestion(); } }
+
+    function finishEvaluation() {
+      let correctObj = 0;
+      const totalObj = 20;
+      for (let i = 0; i < totalObj; i++) {
+        if (evalAnswers[i] === evalQuestions[i].ans) correctObj++;
+      }
+      const score = Math.round((correctObj / totalObj) * 100);
+      let cat = 'Perlu Bimbingan';
+      if (score >= 90) cat = 'Sangat Baik (A)';
+      else if (score >= 75) cat = 'Baik (B)';
+      else if (score >= 60) cat = 'Cukup (C)';
+
+      document.getElementById('eval-active-area').classList.add('hidden');
+      const res = document.getElementById('eval-result-area');
+      res.classList.remove('hidden');
+      res.innerHTML = `
+        <div class="text-center space-y-3 border-b pb-6">
+          <div class="text-6xl">🎉</div>
+          <h3 class="font-display font-extrabold text-3xl text-brandBlueDark">Hasil Evaluasi Objektif</h3>
+          <div class="text-5xl font-display font-extrabold text-brandPurple">${score}</div>
+          <div class="inline-block px-4 py-1.5 rounded-full bg-brandYellow text-brandBlueDark font-extrabold text-sm">Kategori: ${cat}</div>
+          <p class="text-sm text-slate-600">Benar: <strong>${correctObj}</strong> dari <strong>${totalObj}</strong> soal objektif (15 MC + 5 T/F).</p>
+        </div>
+        <div class="bg-amber-50 p-5 rounded-2xl border border-amber-200 space-y-2">
+          <h4 class="font-display font-bold text-amber-800">📋 Rubrik Penilaian 5 Soal Essay (Untuk Guru)</h4>
+          <ul class="text-xs sm:text-sm text-slate-700 list-disc pl-5 space-y-1">
+            <li><strong>Kesesuaian Isi (40%):</strong> Jawaban akurat sesuai konsep Report Text.</li>
+            <li><strong>Struktur & Tata Bahasa (35%):</strong> Menggunakan Simple Present Tense, relating verbs, dan ejaan tepat.</li>
+            <li><strong>Kerapian & Kelengkapan (25%):</strong> Kalimat jelas, runtut, dan menggunakan kosakata teknis yang sesuai.</li>
+          </ul>
+        </div>
+        <div class="text-center">
+          <button onclick="resetEvaluation()" class="btn-bounce px-8 py-3 rounded-2xl bg-brandBlue hover:bg-brandBlueDark text-white font-bold shadow">↻ Ulangi Evaluasi</button>
+        </div>
+      `;
+      playSFX('win');
+    }
+
+    function resetEvaluation() {
+      evalIdx = 0;
+      evalAnswers = new Array(evalQuestions.length).fill(null);
+      document.getElementById('eval-result-area').classList.add('hidden');
+      document.getElementById('eval-active-area').classList.remove('hidden');
+      renderEvalQuestion();
+    }
+
+    // ---------- INITIALIZATION ----------
+    window.addEventListener('DOMContentLoaded', () => {
+      initMateri();
+      resetSim1();
+      initSim2();
+      initSim3();
+      renderPrak1();
+      initGame1();
+      initGame2();
+      initGame3();
+      loadLKPD();
+      renderEvalQuestion();
+    });
+  </script>
+</body>
+</html>
